@@ -18,7 +18,7 @@ const reasons = [
   ['Você me dá força para criar', 'Seu apoio me devolve a energia para trabalhar nos meus projetos. E é muito bom saber que posso dividir com você a alegria de ver alguma coisa tomar forma.', 'Pequenas grandes ideias', 'rocket', [-0.72, 0.14, 0.39, 'reach'], [0.68, -0.06, -0.28, 'cheer']],
   ['Com você, o tempo voa', 'Estar perto de você é a melhor parte do meu dia. Amo quando a gente pode aproveitar um momento comum juntinho, mesmo que pareça que alguém está girando os ponteiros do relógio mais rápido.', 'Os ponteiros do relógio', 'clock', [-0.46, 0.21, 0.17, 'rest'], [0.44, 0.12, -0.3, 'lean']],
   ['Planejar com você é leve', 'Fazer planos juntos é fácil. Posso pensar em voz alta, mudar de ideia no meio da frase e falar sem me policiar. Com você, a conversa simplesmente flui.', 'Planos no papel', 'map', [-0.77, -0.13, 0.62, 'point'], [0.77, -0.13, -0.62, 'point']],
-  ['A magia do nosso Bon Odori', 'A gente planejou cada detalhe dos cosplays de Homem-Aranha indiano e Gayatri. Lembrar daquele cuidado todo e do pedido de namoro no Bon Odori ainda me faz sorrir.', 'Bon Odori', 'festival', [-0.61, 0.18, 0.68, 'kneel'], [0.6, 0.02, -0.62, 'surprise']],
+  ['Como a gente passou o Bon Odori', 'A gente planejou cada detalhe dos cosplays de Homem-Aranha indiano e da Gayatri. Lembrar daquele cuidado todo e do pedido de namoro ainda me faz muitíssimo feliz.', 'Bon Odori', 'festival', [-0.61, 0.18, 0.68, 'kneel'], [0.6, 0.02, -0.62, 'surprise'], 'O décimo segundo motivo foi como a gente passou o Bon Odori.'],
   ['Você abraça meu sonho de mestrado', 'Ter seu apoio para fazer mestrado no exterior me dá coragem. Saber que você quer encontrar um jeito de a gente continuar junto acalma as minhas ansiedades.', 'Mesmo quando for longe', 'plane', [-0.64, 0.14, 0.31, 'reach'], [0.65, -0.01, -0.34, 'wave']],
   ['A gente dá espaço pra florescer', 'Amo que a gente respeita o tempo e o espaço que cada um precisa para crescer. Quando você conquista algo seu, eu celebro com você. É assim que a gente fortalece o nosso futuro.', 'Florescer juntos', 'garden', [-0.94, 0.02, 0.55, 'point'], [0.94, 0.04, -0.54, 'open']],
   ['Eu sonho em construir uma família com você', 'Amo o carinho que nós dois temos por crianças. Me emociona saber que a gente divide a vontade de construir uma família e ter filhos no futuro.', 'Nossa casa, um dia', 'house', [-0.53, 0.15, 0.2, 'hold'], [0.54, 0.05, -0.29, 'hug']],
@@ -34,12 +34,13 @@ const reasons = [
   ['Com você, eu posso baixar a guarda', 'Mesmo quando a gente pensa diferente, podemos falar do que sentimos e encontrar nosso jeito de ficar bem. Com você eu consigo ser vulnerável. No meio de um mundo agitado, eu encontro calma ao seu lado.', 'Onde tudo fica em paz', 'quiet', [-0.45, 0.05, 0.42, 'rest'], [0.44, 0.01, -0.44, 'rest']],
 ];
 
-export const reasonSlides = reasons.map(([title, description, caption, set, hisPose, herPose], index) => ({
+export const reasonSlides = reasons.map(([title, description, caption, set, hisPose, herPose, narrationOpening], index) => ({
   title,
   description,
   caption,
   set,
   hisPose,
   herPose,
+  narrationOpening,
   chapter: chapters[Math.floor(index / 5)],
 }));

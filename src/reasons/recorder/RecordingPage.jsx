@@ -59,7 +59,8 @@ export default function RecordingPage() {
   const canNavigate = !loading && !busy && !draft;
   const canRecord = microphone.supported && !loading && !loadError;
   const hasMoreToRecord = savedCount + (selectedTake ? 0 : 1) < slideCount;
-  const opener = `O ${narrationOrdinals[selected]} motivo é porque ${slide.title[0].toLocaleLowerCase('pt-BR')}${slide.title.slice(1)}.`;
+  const opener = slide.narrationOpening ??
+    `O ${narrationOrdinals[selected]} motivo é porque ${slide.title[0].toLocaleLowerCase('pt-BR')}${slide.title.slice(1)}.`;
 
   useEffect(() => {
     const oldTitle = document.title;
