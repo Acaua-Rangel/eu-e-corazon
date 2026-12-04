@@ -1,10 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import narration from './narration-cues.json';
-import { slideAtTime, validCueTimes } from './narration.js';
+import { slideAtTime, validCueTimes, wordAtTime } from './narration.js';
 
 const introSource = '/videos/introducao-25-motivos.mp4';
 const cues = validCueTimes(narration.cues) && narration.source?.startsWith('/audio/')
   ? narration.cues
+  : null;
+const captions = cues && Array.isArray(narration.transcript) && narration.transcript.length === cues.length
+  ? narration.transcript
   : null;
 
 export function useLetterMedia(onSlideChange) {
@@ -14,6 +17,23 @@ export function useLetterMedia(onSlideChange) {
   const [introAvailable, setIntroAvailable] = useState(false);
   const [introPlaying, setIntroPlaying] = useState(false);
   const [playback, setPlayback] = useState('idle');
+  const [highlight, setHighlight] = useState(null);
+  const lastWord = useRef(null);
+
+  const sync = useCallback((player) => {
+    if (!player || phase.current !== 'narration' || !isCurrent(player) || player.seeking || !player.readyState) return;
+    const seconds = player.currentTime;
+    const slide = slideAtTime(cues, seconds);
+    onSlideChange(slide);
+    if (!captions) return;
+
+    const word = wordAtTime(captions[slide].timings, seconds);
+    if (lastWord.current?.slide !== slide || lastWord.current?.word !== word) {
+      const next = { slide, word };
+      lastWord.current = next;
+      setHighlight(next);
+    }
+  }, [onSlideChange]);
 
   useEffect(() => {
     // Attempt audible playback. The opening button is available if the browser asks for a gesture.
@@ -23,6 +43,17 @@ export function useLetterMedia(onSlideChange) {
     }
     return () => player.pause();
   }, []);
+
+  useEffect(() => {
+    if (playback !== 'playing' || !captions) return;
+    let frame;
+    function update() {
+      sync(video.current);
+      frame = window.requestAnimationFrame(update);
+    }
+    frame = window.requestAnimationFrame(update);
+    return () => window.cancelAnimationFrame(frame);
+  }, [playback, sync]);
 
   function playNarration(player) {
     setPlayback('loading');
@@ -61,18 +92,10 @@ export function useLetterMedia(onSlideChange) {
     setPlayback('idle');
     setStarted(false);
     setIntroPlaying(false);
+    lastWord.current = null;
+    setHighlight(null);
     player.src = introSource;
     playIntro();
-  }
-
-  function isCurrent(player) {
-    return player.currentSrc === player.src;
-  }
-
-  function sync(player) {
-    if (phase.current === 'narration' && isCurrent(player) && !player.seeking && player.readyState > 0) {
-      onSlideChange(slideAtTime(cues, player.currentTime));
-    }
   }
 
   function seekToSlide(index) {
@@ -145,7 +168,7 @@ export function useLetterMedia(onSlideChange) {
   }
 
   return {
-    started, introAvailable, introPlaying, playback, hasNarration: !!cues,
+    started, introAvailable, introPlaying, playback, hasNarration: !!cues, captions, highlight,
     start, playIntro, replayIntro, seekToSlide, toggleNarration,
     videoProps: {
       ref: video,
@@ -162,4 +185,8 @@ export function useLetterMedia(onSlideChange) {
       onSeeked: ({ currentTarget }) => sync(currentTarget),
     },
   };
+}
+
+function isCurrent(player) {
+  return player.currentSrc === player.src;
 }

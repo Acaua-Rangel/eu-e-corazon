@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { FiChevronLeft, FiChevronRight, FiFilm, FiHeart, FiPause, FiPlay, FiRefreshCcw } from 'react-icons/fi';
 import { reasonSlides } from './reasons.js';
@@ -53,6 +53,15 @@ function NarrationControl({ playback, toggleNarration }) {
       <Icon aria-hidden="true" /> {label}
     </button>
   );
+}
+
+function NarratedWords({ words, offset = 0, active }) {
+  return words.map((word, index) => (
+    <Fragment key={index}>
+      {index > 0 && ' '}
+      <span className="reason-word" data-spoken={index + offset === active ? 'true' : undefined}>{word}</span>
+    </Fragment>
+  ));
 }
 
 function SlideNavigation({ index, goTo }) {
@@ -114,8 +123,17 @@ function ReasonsLetter() {
   const down = useRef(null);
   const wheelAt = useRef(0);
   const currentIndex = useRef(0);
+  const selectSlide = useCallback((next) => {
+    if (next === currentIndex.current) return;
+    currentIndex.current = next;
+    setIndex(next);
+  }, []);
   const media = useLetterMedia(selectSlide);
   const { started } = media;
+  const caption = media.captions?.[index];
+  const activeWord = media.highlight?.slide === index ? media.highlight.word : -1;
+  const [openingWords = [], titleWords = [], descriptionWords = []] =
+    caption?.parts.map((part) => part ? part.split(/\s+/u) : []) ?? [];
 
   useEffect(() => {
     const oldTitle = document.title;
@@ -129,12 +147,6 @@ function ReasonsLetter() {
       query.removeEventListener('change', change);
     };
   }, []);
-
-  function selectSlide(next) {
-    if (next === currentIndex.current) return;
-    currentIndex.current = next;
-    setIndex(next);
-  }
 
   function replay() {
     selectSlide(0);
@@ -156,13 +168,12 @@ function ReasonsLetter() {
   }, [started]);
 
   useLayoutEffect(() => {
-    if (!started) return;
-    if (reducedMotion) return;
+    if (!started || reducedMotion || media.captions) return;
     const animation = gsap.fromTo(copy.current, { y: 11, opacity: 0 }, {
       y: 0, opacity: 1, duration: 0.43, ease: 'power2.out', clearProps: 'transform,opacity',
     });
     return () => animation.revert();
-  }, [index, started, reducedMotion]);
+  }, [index, started, reducedMotion, media.captions]);
 
   function onKeyDown(event) {
     if (!started || event.altKey || event.metaKey || event.ctrlKey ||
@@ -241,9 +252,21 @@ function ReasonsLetter() {
               </figure>
               <div className="reason-copy reason-reading-width">
                 <div ref={copy} aria-live="polite" aria-atomic="true">
-                  <p className="reason-eyebrow">{slide.chapter.name}</p>
-                  <h1 className="reason-heading" ref={heading} tabIndex={-1}>{slide.title}</h1>
-                  <p className="reason-description">{slide.description}</p>
+                  <p className="reason-eyebrow">
+                    {openingWords.length
+                      ? <NarratedWords words={openingWords} active={activeWord} />
+                      : slide.chapter.name}
+                  </p>
+                  <h1 className="reason-heading" ref={heading} tabIndex={-1}>
+                    {titleWords.length
+                      ? <NarratedWords words={titleWords} offset={openingWords.length} active={activeWord} />
+                      : slide.title}
+                  </h1>
+                  <p className="reason-description">
+                    {descriptionWords.length
+                      ? <NarratedWords words={descriptionWords} offset={openingWords.length + titleWords.length} active={activeWord} />
+                      : slide.description}
+                  </p>
                   {index === total - 1 && <p className="reason-signoff">Eu te amo, Corazon. <FiHeart aria-hidden="true" /></p>}
                 </div>
                 <NarrationControl playback={media.playback} toggleNarration={media.toggleNarration} />

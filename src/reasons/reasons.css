@@ -80,8 +80,8 @@ html:has(.reasons-page)::-webkit-scrollbar-thumb { background: #bf8290; }
   letter-spacing: 0.135em;
   text-transform: uppercase;
 }
-.reason-eyebrow > span { width: 23px; height: 1px; background: currentColor; }
-.reasons-reading .reason-eyebrow { margin-bottom: 7px; letter-spacing: .025em; text-transform: none; font-size: .98rem; }
+.reasons-intro .reason-eyebrow > span { width: 23px; height: 1px; background: currentColor; }
+.reasons-reading .reason-eyebrow { display: block; margin-bottom: 7px; letter-spacing: .025em; text-transform: none; font-size: .98rem; }
 
 .reason-heading {
   margin: 0;
@@ -106,6 +106,15 @@ html:has(.reasons-page)::-webkit-scrollbar-thumb { background: #bf8290; }
   text-wrap: pretty;
 }
 .reasons-reading .reason-description { max-width: 60ch; margin-top: 13px; }
+.reason-word { font: inherit; letter-spacing: inherit; }
+.reason-word[data-spoken="true"] {
+  color: #392328;
+  background: #fbdc8a;
+  border-radius: .16em;
+  box-shadow: .07em 0 #fbdc8a, -.07em 0 #fbdc8a;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
 .reason-signoff {
   display: flex;
   align-items: center;

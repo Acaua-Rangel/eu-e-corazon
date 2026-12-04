@@ -27,3 +27,12 @@ export function slideAtTime(cues, seconds) {
   }
   return index;
 }
+
+export function wordAtTime(timings, seconds) {
+  const milliseconds = seconds * 1000;
+  for (const [start, end, word] of timings) {
+    if (milliseconds < start) break;
+    if (milliseconds < end) return word;
+  }
+  return -1;
+}
