@@ -93,6 +93,7 @@ export default function NarrationEditor() {
       <div className="reasons-shell">
         <header className="reason-header">
           <a className="reason-brand" href="/25-motivos">Corazon</a>
+          <a href="/25-motivos/gravar">Gravar os 25 motivos</a>
         </header>
         <h1 className="reason-heading">Preparar a narração</h1>
         <p>Abra sua gravação e marque o começo de cada motivo. Se tiver uma legenda VTT ou SRT com os motivos numerados, você pode importar os tempos e ajustar o que faltar.</p>

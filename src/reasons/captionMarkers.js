@@ -1,15 +1,6 @@
-import { slideCount } from './narration.js';
+import { narrationOrdinals, slideCount } from './narration.js';
 
-const firstTen = [
-  'primeiro', 'segundo', 'terceiro', 'quarto', 'quinto',
-  'sexto', 'setimo', 'oitavo', 'nono', 'decimo',
-];
-const ordinals = [
-  ...firstTen,
-  ...firstTen.slice(0, 9).map((ordinal) => `decimo ${ordinal}`),
-  'vigesimo',
-  ...firstTen.slice(0, 5).map((ordinal) => `vigesimo ${ordinal}`),
-];
+const ordinals = narrationOrdinals.map((word) => tokens(word).join(' '));
 const cardinals = [
   'um', 'dois', 'tres', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez',
   'onze', 'doze', 'treze', 'catorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove', 'vinte',

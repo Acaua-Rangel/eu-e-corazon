@@ -1,0 +1,194 @@
+.recording-page {
+  --recording-ink: #322426;
+  --recording-muted: #665254;
+  --recording-brand: #7f2c42;
+  --recording-line: #e7d9d3;
+  --recording-card: #fffdf9;
+  --recording-serif: "Playfair Display", Georgia, serif;
+  min-height: 100svh;
+  padding-bottom: 36px;
+  background: #f9f4ee;
+  color: var(--recording-ink);
+  color-scheme: light;
+}
+
+.recording-shell { width: min(100% - 64px, 1180px); margin-inline: auto; }
+html:has(.recording-page) { scrollbar-color: #c58e9b #f9f4ee; }
+.recording-list { scrollbar-color: #c58e9b #f6eee8; scrollbar-width: thin; }
+.recording-page button { cursor: pointer; }
+.recording-page :is(button, select):disabled { cursor: default; opacity: .58; }
+.recording-page :is(a, button, select):focus-visible { outline: 2px solid var(--recording-brand); outline-offset: 3px; }
+
+.recording-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 67px;
+  border-bottom: 1px solid var(--recording-line);
+}
+.recording-brand, .recording-back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.recording-brand { font: 700 1.32rem/1 var(--recording-serif); }
+.recording-brand svg { color: var(--recording-brand); }
+.recording-back { color: var(--recording-muted); font-weight: 600; }
+.recording-header a:hover { color: var(--recording-brand); }
+
+.recording-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 18px 28px;
+  padding-block: 31px 24px;
+}
+.recording-intro h1 {
+  font: 600 clamp(2.3rem, 4.8vw, 3.65rem)/1.08 var(--recording-serif);
+  letter-spacing: -.055em;
+}
+.recording-progress { width: min(100%, 232px); flex: none; }
+.recording-progress label {
+  display: block;
+  text-align: right;
+  color: var(--recording-brand);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.recording-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  vertical-align: middle;
+  border: 0;
+  border-radius: 8px;
+  background: #e9dcd6;
+}
+.recording-progress progress::-webkit-progress-bar { border-radius: 8px; background: #e9dcd6; }
+.recording-progress progress::-webkit-progress-value { border-radius: 8px; background: var(--recording-brand); }
+.recording-progress progress::-moz-progress-bar { border-radius: 8px; background: var(--recording-brand); }
+
+.recording-workspace {
+  display: grid;
+  grid-template-columns: minmax(212px, 275px) minmax(0, 1fr);
+  gap: clamp(15px, 2.4vw, 30px);
+  align-items: start;
+}
+.recording-studio, .recording-list {
+  border: 1px solid var(--recording-line);
+  border-radius: 13px;
+  background: var(--recording-card);
+}
+.recording-studio { grid-column: 2; grid-row: 1; padding: clamp(19px, 3.2vw, 39px); }
+.recording-list { grid-column: 1; grid-row: 1; max-height: min(71svh, 685px); overflow: auto; }
+.recording-list button {
+  width: 100%;
+  min-height: 51px;
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) 17px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 13px;
+  color: var(--recording-muted);
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.18;
+}
+.recording-list li + li { border-top: 1px solid #f1e7e0; }
+.recording-list button:not(:disabled):hover,
+.recording-list button[aria-current="step"] { background: #f8eae8; color: var(--recording-brand); }
+.recording-list button[aria-current="step"] { font-weight: 700; box-shadow: inset 3px 0 var(--recording-brand); }
+.recording-list button:focus-visible { outline-offset: -3px; }
+.recording-list svg { color: #3d6b52; }
+.recording-number { font-variant-numeric: tabular-nums; }
+
+.recording-mic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 16px;
+}
+.recording-mic > div { width: min(100%, 420px); }
+.recording-mic label { display: block; margin-bottom: 4px; color: var(--recording-muted); font-weight: 600; }
+.recording-mic select {
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 11px;
+  background: #fffdf9;
+  border: 1px solid var(--recording-line);
+  border-radius: 7px;
+  font-size: 1.04rem;
+}
+
+.recording-script {
+  margin-block: 24px;
+  padding: clamp(17px, 2.6vw, 28px);
+  border-radius: 9px;
+  background: #f8f1eb;
+}
+.recording-kicker {
+  margin-bottom: 9px;
+  color: var(--recording-brand);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.recording-kicker span { margin-inline: 3px; }
+.recording-script h2 {
+  font: 600 clamp(1.7rem, 3.6vw, 2.48rem)/1.14 var(--recording-serif);
+  letter-spacing: -.037em;
+}
+.recording-script-body {
+  max-width: 63ch;
+  margin-top: 12px;
+  color: #4e3c3e;
+  font-size: clamp(1.12rem, 1.85vw, 1.33rem);
+  line-height: 1.42;
+}
+
+.recording-controls, .recording-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 13px;
+}
+.recording-primary, .recording-secondary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 13px;
+  border-radius: 7px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.recording-primary { background: var(--recording-brand); color: white; }
+.recording-primary:not(:disabled):hover { background: #632136; }
+.recording-primary svg { width: 16px; height: 16px; }
+.recording-stop { background: #a3293e; }
+.recording-stop svg { fill: currentColor; }
+.recording-secondary { color: var(--recording-brand); border: 1px solid var(--recording-line); }
+.recording-secondary:not(:disabled):hover { background: #f7e9e6; }
+.recording-timer { color: #972039; font-size: 1.14rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.recording-message, .recording-alert { margin-top: 10px; line-height: 1.32; }
+.recording-message:empty { display: none; }
+.recording-message { color: #3d6b52; }
+.recording-alert { color: #9b2f46; }
+.recording-alert button { text-decoration: underline; text-underline-offset: .18em; }
+.recording-preview { display: grid; gap: 4px; max-width: 440px; margin-top: 17px; color: var(--recording-muted); font-size: 1rem; }
+.recording-preview audio { width: 100%; }
+.recording-pagination { justify-content: space-between; padding-top: 13px; margin-top: 21px; border-top: 1px solid var(--recording-line); }
+
+@media (max-width: 760px) {
+  .recording-shell { width: calc(100% - 32px); }
+  .recording-header { min-height: 57px; }
+  .recording-intro { flex-wrap: wrap; padding-block: 20px 14px; }
+  .recording-progress label { text-align: left; }
+  .recording-workspace { grid-template-columns: minmax(0, 1fr); }
+  .recording-studio, .recording-list { grid-column: 1; grid-row: auto; }
+  .recording-list { max-height: 360px; }
+  .recording-script { margin-block: 17px; }
+}

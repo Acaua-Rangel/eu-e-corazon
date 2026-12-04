@@ -2,6 +2,18 @@ import { reasonSlides } from './reasons.js';
 
 export const slideCount = reasonSlides.length;
 
+const firstTen = [
+  'primeiro', 'segundo', 'terceiro', 'quarto', 'quinto',
+  'sexto', 'sétimo', 'oitavo', 'nono', 'décimo',
+];
+
+export const narrationOrdinals = [
+  ...firstTen,
+  ...firstTen.slice(0, 9).map((ordinal) => `décimo ${ordinal}`),
+  'vigésimo',
+  ...firstTen.slice(0, 5).map((ordinal) => `vigésimo ${ordinal}`),
+];
+
 export function validCueTimes(cues) {
   return Array.isArray(cues) &&
     cues.length === slideCount &&

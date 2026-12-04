@@ -6,6 +6,10 @@ Rode `npm install` e `npm run dev`. Abra `/25-motivos` no endereço mostrado pel
 
 ### Abertura e narração
 
+Para gravar cada motivo separadamente, abra `/25-motivos/gravar` com o Vite rodando no localhost. O painel mostra o texto da carta, permite escolher o microfone e gravar, parar, ouvir e regravar cada motivo. **Salvar e avançar** guarda a tomada aceita e abre o próximo motivo pendente. Ao regravar, a tomada anterior continua disponível até você salvar a nova.
+
+Os áudios brutos são armazenados em `.gravacoes.local/`, numerados de `01` a `25` no formato escolhido pelo navegador. Eles ficam fora do Git. O painel e a API de gravação existem no servidor de desenvolvimento e ficam fora do build de produção. Depois da captação, use os arquivos brutos para editar e montar a faixa final com as marcações dos slides.
+
 1. Salve seu vídeo horizontal como `public/videos/introducao-25-motivos.mp4`. O player mantém o quadro inteiro no celular. Se o navegador pedir um toque para tocar com som, use **Assistir à abertura**.
 2. Grave a narração em um único áudio. Diga “O primeiro motivo…”, “O segundo motivo…” e assim por diante, até “O vigésimo quinto motivo…”. Você pode mudar as palavras do texto à vontade.
 3. Com o Vite em execução, abra `/25-motivos?preparar-narracao`. Escolha a gravação final. Use **Marcar motivo** no começo de cada trecho ou importe uma legenda com tempos (`.srt` ou `.vtt`). A importação procura as frases numeradas e preenche os tempos encontrados. Você pode remarcar qualquer motivo.

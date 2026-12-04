@@ -5,6 +5,10 @@ import './style.css'
 
 const ReasonsPage = React.lazy(() => import('./reasons/ReasonsPage.jsx'))
 const isReasonsPage = /^\/25-motivos\/?$/.test(window.location.pathname)
+const RecordingPage = import.meta.env.DEV && /^\/25-motivos\/gravar\/?$/.test(window.location.pathname)
+  ? React.lazy(() => import('./reasons/recorder/RecordingPage.jsx'))
+  : null
+const Page = RecordingPage || (isReasonsPage ? ReasonsPage : App)
 
 if (typeof window !== 'undefined') {
   if ('scrollRestoration' in window.history) {
@@ -15,9 +19,7 @@ if (typeof window !== 'undefined') {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {isReasonsPage
-      ? <React.Suspense fallback={null}><ReasonsPage /></React.Suspense>
-      : <App />}
+    <React.Suspense fallback={null}><Page /></React.Suspense>
   </React.StrictMode>,
 )
 
