@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { loadIntro } from './introPlayer.js';
 import narration from './narration-cues.json';
 import { slideAtTime, validCueTimes, wordAtTime } from './narration.js';
 
-const introSource = '/videos/introducao-25-motivos.mp4';
 const cues = validCueTimes(narration.cues) && narration.source?.startsWith('/audio/')
   ? narration.cues
   : null;
@@ -12,9 +12,10 @@ const captions = cues && Array.isArray(narration.transcript) && narration.transc
 
 export function useLetterMedia(onSlideChange) {
   const video = useRef(null);
+  const intro = useRef(null);
   const phase = useRef('intro');
   const [started, setStarted] = useState(false);
-  const [introAvailable, setIntroAvailable] = useState(false);
+  const [introAvailable, setIntroAvailable] = useState(true);
   const [introPlaying, setIntroPlaying] = useState(false);
   const [playback, setPlayback] = useState('idle');
   const [highlight, setHighlight] = useState(null);
@@ -36,12 +37,13 @@ export function useLetterMedia(onSlideChange) {
   }, [onSlideChange]);
 
   useEffect(() => {
-    // Attempt audible playback. The opening button is available if the browser asks for a gesture.
     const player = video.current;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      player.play().catch(() => {});
-    }
-    return () => player.pause();
+    const autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    intro.current = loadIntro(player, autoplay);
+    return () => {
+      if (intro.current) intro.current.destroy();
+      else player.pause();
+    };
   }, []);
 
   useEffect(() => {
@@ -67,23 +69,20 @@ export function useLetterMedia(onSlideChange) {
     if (phase.current !== 'intro') return;
     setStarted(true);
     const player = video.current;
-    if (!cues) {
-      phase.current = 'reading';
-      player.pause();
-      return;
-    }
+    phase.current = cues ? 'narration' : 'reading';
+    intro.current?.destroy();
+    intro.current = null;
+    if (!cues) return;
 
     // Retain the same media element so authorization from the opening can carry over.
-    phase.current = 'narration';
     player.src = narration.source;
     player.muted = false;
     playNarration(player);
   }
 
   function playIntro() {
-    const player = video.current;
-    player.muted = false;
-    player.play().catch(() => setIntroPlaying(false));
+    video.current.muted = false;
+    intro.current?.play();
   }
 
   function replayIntro() {
@@ -94,8 +93,8 @@ export function useLetterMedia(onSlideChange) {
     setIntroPlaying(false);
     lastWord.current = null;
     setHighlight(null);
-    player.src = introSource;
-    playIntro();
+    player.muted = false;
+    intro.current = loadIntro(player, true);
   }
 
   function seekToSlide(index) {
@@ -172,7 +171,6 @@ export function useLetterMedia(onSlideChange) {
     start, playIntro, replayIntro, seekToSlide, toggleNarration,
     videoProps: {
       ref: video,
-      src: introSource,
       playsInline: true,
       preload: 'metadata',
       controls: introAvailable && !started,
@@ -188,5 +186,5 @@ export function useLetterMedia(onSlideChange) {
 }
 
 function isCurrent(player) {
-  return player.currentSrc === player.src;
+  return Boolean(player.currentSrc) && player.currentSrc === player.src;
 }

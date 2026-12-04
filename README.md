@@ -10,10 +10,13 @@ Para gravar cada motivo separadamente, abra `/25-motivos/gravar` com o Vite roda
 
 Os áudios brutos são armazenados em `.gravacoes.local/`, numerados de `01` a `25` no formato escolhido pelo navegador. Eles ficam fora do Git. O painel e a API de gravação existem no servidor de desenvolvimento e ficam fora do build de produção. Depois da captação, use os arquivos brutos para editar e montar a faixa final com as marcações dos slides.
 
-1. Salve seu vídeo horizontal como `public/videos/introducao-25-motivos.mp4`. O player mantém o quadro inteiro no celular. Se o navegador pedir um toque para tocar com som, use **Assistir à abertura**.
-2. Grave a narração em um único áudio. Diga “O primeiro motivo…”, “O segundo motivo…” e assim por diante, até “O vigésimo quinto motivo…”. Você pode mudar as palavras do texto à vontade.
-3. Com o Vite em execução, abra `/25-motivos?preparar-narracao`. Escolha a gravação final. Use **Marcar motivo** no começo de cada trecho ou importe uma legenda com tempos (`.srt` ou `.vtt`). A importação procura as frases numeradas e preenche os tempos encontrados. Você pode remarcar qualquer motivo.
-4. Use **Baixar sincronização** e salve o arquivo como `src/reasons/narration-cues.json`. Coloque a gravação escolhida em `public/audio/`, com o mesmo nome. Use MP3 ou M4A para abrir no celular.
+A abertura usa segmentos HLS de aproximadamente dois segundos em `public/videos/abertura-25-motivos/v1/`. A versão 1080p preserva os fluxos de vídeo e áudio da gravação. O `fallback.mp4` é para navegadores sem suporte a HLS. Ao trocar o vídeo, atualize a pasta versionada, o caminho em `src/reasons/introPlayer.js` e os cabeçalhos em `vercel.json`.
+
+O player mantém o quadro inteiro no celular. Se o navegador pedir um toque para tocar com som, use **Assistir à abertura**.
+
+1. Grave a narração em um único áudio. Diga “O primeiro motivo…”, “O segundo motivo…” e assim por diante, até “O vigésimo quinto motivo…”. Você pode mudar as palavras do texto à vontade.
+2. Com o Vite em execução, abra `/25-motivos?preparar-narracao`. Escolha a gravação final. Use **Marcar motivo** no começo de cada trecho ou importe uma legenda com tempos (`.srt` ou `.vtt`). A importação procura as frases numeradas e preenche os tempos encontrados. Você pode remarcar qualquer motivo.
+3. Use **Baixar sincronização** e salve o arquivo como `src/reasons/narration-cues.json`. Coloque a gravação escolhida em `public/audio/`, com o mesmo nome. Use MP3 ou M4A para abrir no celular.
 
 Quando o vídeo termina, o primeiro slide aparece e a narração começa. Os slides seguintes acompanham as marcações do áudio. As setas, o teclado e o arraste continuam funcionando e levam a narração ao trecho selecionado.
 
