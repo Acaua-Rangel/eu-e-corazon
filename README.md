@@ -1,5 +1,20 @@
 # Nossa História ❤️
 
+## Carta dos 25 motivos
+
+Rode `npm install` e `npm run dev`. Abra `/25-motivos` no endereço mostrado pelo Vite ou use o link na página inicial.
+
+### Abertura e narração
+
+1. Salve seu vídeo horizontal como `public/videos/introducao-25-motivos.mp4`. O player mantém o quadro inteiro no celular. Se o navegador pedir um toque para tocar com som, use **Assistir à abertura**.
+2. Grave a narração em um único áudio. Diga “O primeiro motivo…”, “O segundo motivo…” e assim por diante, até “O vigésimo quinto motivo…”. Você pode mudar as palavras do texto à vontade.
+3. Com o Vite em execução, abra `/25-motivos?preparar-narracao`. Escolha a gravação final. Use **Marcar motivo** no começo de cada trecho ou importe uma legenda com tempos (`.srt` ou `.vtt`). A importação procura as frases numeradas e preenche os tempos encontrados. Você pode remarcar qualquer motivo.
+4. Use **Baixar sincronização** e salve o arquivo como `src/reasons/narration-cues.json`. Coloque a gravação escolhida em `public/audio/`, com o mesmo nome. Use MP3 ou M4A para abrir no celular.
+
+Quando o vídeo termina, o primeiro slide aparece e a narração começa. Os slides seguintes acompanham as marcações do áudio. As setas, o teclado e o arraste continuam funcionando e levam a narração ao trecho selecionado.
+
+Os textos e as poses ficam em `src/reasons/reasons.js`. Para testar pela rede local, use `npm run dev -- --host 0.0.0.0` e abra no celular o endereço de rede exibido pelo Vite.
+
 Site estático, sem framework. **Primeiro carregamento: 12,2 KB** (HTML + CSS + JS, tudo inline,
 uma única requisição). As fotos entram depois, sob demanda.
 

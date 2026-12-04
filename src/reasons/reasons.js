@@ -1,0 +1,45 @@
+const chapters = [
+  { name: 'O começo', ink: '#922f46', backdrop: '#f5d6d6', floor: '#ed9b9b', accent: '#bf3e55' },
+  { name: 'O nosso lugar', ink: '#744987', backdrop: '#e9def4', floor: '#c7a6e1', accent: '#9054b8' },
+  { name: 'Sonhos a dois', ink: '#825022', backdrop: '#f7e2cc', floor: '#efb782', accent: '#c47045' },
+  { name: 'Os pequenos gestos', ink: '#416451', backdrop: '#dcebd7', floor: '#a4c69d', accent: '#608864' },
+  { name: 'Tudo o que vem', ink: '#993951', backdrop: '#f1d9e4', floor: '#e5a6bf', accent: '#c4547b' },
+];
+
+const reasons = [
+  ['Você caminha comigo', 'Amo que, em qualquer situação, você pega na minha mão. Do passeio mais simples aos dias mais complicados, sei que a gente vai lado a lado.', 'Lado a lado', 'trail', [-0.58, 0.03, 0.13, 'stride'], [0.58, 0, -0.13, 'stride']],
+  ['Você fica nos dias difíceis', 'Quando tudo pesa, você fica. Você me ama por quem eu sou, e receber esse amor sem precisar provar nada faz toda a diferença.', 'Debaixo do mesmo guarda-chuva', 'rain', [-0.43, 0.08, 0.34, 'hold'], [0.43, 0.01, -0.38, 'lean']],
+  ['A gente divide o mesmo neurônio', 'Às vezes basta trocar um olhar e lá vem a mesma piada. Amo nosso humor e essa sintonia que faz parecer que a gente divide o mesmo neurônio.', 'O mesmo neurônio', 'thought', [-0.64, 0.05, 0.39, 'laugh'], [0.61, -0.06, -0.42, 'laugh']],
+  ['A Clara sacou antes da gente', 'A Clara, minha amiga e hoje minha cunhada, percebeu de cara o quanto a gente combinava. Sou muito grato a ela por ter apresentado você pra mim.', 'A ponte da Clara', 'meeting', [-0.73, 0.04, 0.58, 'wave'], [0.73, 0.04, -0.59, 'wave']],
+  ['Você é nerd do meu jeito', 'Amo passar horas com você vendo nossos animes e filmes favoritos, comentando uma cena e puxando assunto até a gente esquecer a hora.', 'Sessão para dois', 'cinema', [-0.5, 0.42, 0.09, 'sit'], [0.5, 0.42, -0.12, 'sit']],
+  ['Com você, eu sou eu', 'Ao seu lado, eu posso ser inteiro. Posso falar e agir do meu jeito, sabendo que você me vê de verdade e me aceita assim.', 'De coração aberto', 'mirror', [-0.61, 0.12, 0.19, 'open'], [0.59, -0.21, -0.36, 'hold']],
+  ['Você me faz sentir em casa', 'Estar com você me dá uma sensação de segurança difícil de explicar. No seu abraço, eu me sinto protegido, acolhido e em paz.', 'Meu lugar seguro', 'shelter', [-0.44, 0.12, 0.52, 'hug'], [0.44, 0.05, -0.51, 'hug']],
+  ['Você me ensinou a descansar', 'Com você, aprendi a descansar sem culpa. Às vezes o que eu mais preciso é de uma pausa, respirar fundo e recarregar as energias ao seu lado.', 'Uma pausa merecida', 'bench', [-0.59, 0.17, 0.06, 'sit'], [0.57, 0.15, -0.1, 'rest']],
+  ['Você me dá força para criar', 'Seu apoio me devolve a energia para trabalhar nos meus projetos. E é muito bom saber que posso dividir com você a alegria de ver alguma coisa tomar forma.', 'Pequenas grandes ideias', 'rocket', [-0.72, 0.14, 0.39, 'reach'], [0.68, -0.06, -0.28, 'cheer']],
+  ['Com você, o tempo vai devagar', 'De repente, só estar perto de você vira a melhor parte do meu dia. Amo quando o tempo desacelera e a gente pode aproveitar um momento comum juntinho.', 'Sem pressa', 'clock', [-0.46, 0.21, 0.17, 'rest'], [0.44, 0.12, -0.3, 'lean']],
+  ['Planejar com você é leve', 'Fazer planos juntos é fácil. Posso pensar em voz alta, mudar de ideia no meio da frase e falar sem me policiar. Com você, a conversa simplesmente flui.', 'Planos no papel', 'map', [-0.77, -0.13, 0.62, 'point'], [0.77, -0.13, -0.62, 'point']],
+  ['A magia do nosso Bon Odori', 'A gente planejou cada detalhe dos cosplays de Homem-Aranha indiano e Gayatri. Lembrar daquele cuidado todo e do pedido de namoro no Bon Odori ainda me faz sorrir.', 'Bon Odori', 'festival', [-0.61, 0.18, 0.68, 'kneel'], [0.6, 0.02, -0.62, 'surprise']],
+  ['Você abraça meu sonho de mestrado', 'Ter seu apoio para fazer mestrado no exterior me dá coragem. Saber que você quer encontrar um jeito de a gente continuar junto acalma as minhas ansiedades.', 'Mesmo quando for longe', 'plane', [-0.64, 0.14, 0.31, 'reach'], [0.65, -0.01, -0.34, 'wave']],
+  ['A gente dá espaço pra florescer', 'Amo que a gente respeita o tempo e o espaço que cada um precisa para crescer. Quando você conquista algo seu, eu celebro com você. É assim que a gente fortalece o nosso futuro.', 'Florescer juntos', 'garden', [-0.94, 0.02, 0.55, 'point'], [0.94, 0.04, -0.54, 'open']],
+  ['Eu sonho em construir uma família com você', 'Amo o carinho que nós dois temos por crianças. Me emociona saber que a gente divide a vontade de construir uma família e ter filhos no futuro.', 'Nossa casa, um dia', 'house', [-0.53, 0.15, 0.2, 'hold'], [0.54, 0.05, -0.29, 'hug']],
+  ['Eu amo até os nossos “ois” rápidos', 'Adoro como a gente sempre dá um jeito de se ver. Pode ser uma tarde inteira ou só um “oi” no shopping depois do trabalho. Eu fico feliz de te encontrar por qualquer tempinho.', 'Cinco minutos que valem o dia', 'mall', [-0.77, 0.11, 0.57, 'stride'], [0.73, 0.01, -0.53, 'wave']],
+  ['Sua sinceridade me traz paz', 'Amo a clareza com que você fala comigo. Quando você me diz, com todas as letras, que quer construir uma vida comigo, eu ouço com calma o que você sente e minhas inseguranças diminuem.', 'Com todas as letras', 'talk', [-0.63, 0.08, 0.58, 'open'], [0.64, 0.12, -0.51, 'point']],
+  ['Seu sorriso me ganha toda vez', 'Eu fico vidrado quando você sorri. E quando ouço a sua risada, me pego sorrindo junto, todo apaixonado por você de novo.', 'Sua risada é minha favorita', 'smile', [-0.54, 0.18, 0.52, 'lean'], [0.48, 0.05, -0.26, 'laugh']],
+  ['O seu “bom dia” muda o meu', 'Tem um carinho muito seu no jeito de me dar bom dia. É uma coisa tão simples, e eu adoro como ela muda o começo da minha rotina.', 'O primeiro carinho do dia', 'morning', [-0.61, 0.12, 0.31, 'hold'], [0.57, 0.08, -0.29, 'reach']],
+  ['Amo seu jeito de receber quem você ama', 'Amo o carinho com que você cumprimenta minha mãe quando chega lá em casa. E amo receber seu abraço quando chego na sua, depois de passar pela catraca pra te ver.', 'Pode entrar', 'door', [-0.68, 0.15, 0.64, 'stride'], [0.52, 0.09, -0.55, 'open']],
+  ['Você inventa um jeito de cuidar', 'Quando a gente ajustava os braceletes do cosplay, você ofereceu fechos de pulseiras e bolsas e até cortou uma camisa sua pra improvisar um elástico. Amo como você põe a mão na massa comigo.', 'O ateliê improvisado', 'workshop', [-0.74, -0.16, 0.63, 'point'], [0.68, -0.09, -0.64, 'hold']],
+  ['Você se interessa pelo meu trabalho', 'Mesmo sendo de outra área, você se interessa pela minha rotina e pelo que eu programo. Amo quando você me faz perguntas e me dá espaço pra explicar o que eu estava tentando fazer.', 'Me conta como funciona', 'code', [-0.7, -0.08, 0.58, 'point'], [0.59, -0.07, -0.57, 'lean']],
+  ['Você me faz ver magia no que eu crio', 'Seja um sistema de autenticação ou um bot pro Instagram, seu entusiasmo me faz olhar de novo pro que criei. Amo como você me ajuda a sentir orgulho do meu trabalho.', 'Olha o que eu fiz', 'magic', [-0.63, 0.11, 0.5, 'open'], [0.61, 0.02, -0.41, 'surprise']],
+  ['Você escolhe nosso futuro todo dia', 'Amo quando a conversa acaba lá na frente, no que a gente quer e no que precisa combinar pra chegar lá. Te ouvir falar do futuro me dá a certeza boa de que você quer construí-lo comigo.', 'Tudo o que ainda vem', 'future', [-0.54, 0.12, 0.31, 'reach'], [0.52, 0.1, -0.34, 'reach']],
+  ['Com você, eu posso baixar a guarda', 'Mesmo quando a gente pensa diferente, podemos falar do que sentimos e encontrar nosso jeito de ficar bem. Com você eu consigo ser vulnerável. No meio de um mundo agitado, eu encontro calma ao seu lado.', 'Onde tudo fica em paz', 'quiet', [-0.45, 0.05, 0.42, 'rest'], [0.44, 0.01, -0.44, 'rest']],
+];
+
+export const reasonSlides = reasons.map(([title, description, caption, set, hisPose, herPose], index) => ({
+  title,
+  description,
+  caption,
+  set,
+  hisPose,
+  herPose,
+  chapter: chapters[Math.floor(index / 5)],
+}));

@@ -161,6 +161,13 @@ export default function HeroSection({ onStartStory, isReady = true }) {
             <span>Ver nossa história</span>
             <FaChevronDown className="w-3.5 h-3.5 animate-bounce" />
           </button>
+          <a
+            href="/25-motivos"
+            className="min-h-11 px-5 flex items-center gap-2 text-rose-200 hover:text-white transition-colors"
+          >
+            <FaHeart className="w-3 h-3" aria-hidden="true" />
+            25 motivos por que eu te amo
+          </a>
         </div>
       </div>
 
