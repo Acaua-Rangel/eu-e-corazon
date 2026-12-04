@@ -1,6 +1,7 @@
 import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { FiChevronLeft, FiChevronRight, FiFilm, FiHeart, FiPause, FiPlay, FiRefreshCcw } from 'react-icons/fi';
+import LetterFinale from './LetterFinale.jsx';
 import { reasonSlides } from './reasons.js';
 import { useLetterMedia } from './useLetterMedia.js';
 import './reasons.css';
@@ -130,6 +131,7 @@ function ReasonsLetter() {
   }, []);
   const media = useLetterMedia(selectSlide);
   const { started } = media;
+  const showFinale = index === total - 1 && media.playback === 'ended';
   const caption = media.captions?.[index];
   const activeWord = media.highlight?.slide === index ? media.highlight.word : -1;
   const [openingWords = [], titleWords = [], descriptionWords = []] =
@@ -165,18 +167,18 @@ function ReasonsLetter() {
     if (!started) return;
     window.scrollTo(0, 0);
     heading.current?.focus({ preventScroll: true });
-  }, [started]);
+  }, [started, showFinale]);
 
   useLayoutEffect(() => {
-    if (!started || reducedMotion || media.captions) return;
+    if (!started || showFinale || reducedMotion || media.captions) return;
     const animation = gsap.fromTo(copy.current, { y: 11, opacity: 0 }, {
       y: 0, opacity: 1, duration: 0.43, ease: 'power2.out', clearProps: 'transform,opacity',
     });
     return () => animation.revert();
-  }, [index, started, reducedMotion, media.captions]);
+  }, [index, started, showFinale, reducedMotion, media.captions]);
 
   function onKeyDown(event) {
-    if (!started || event.altKey || event.metaKey || event.ctrlKey ||
+    if (!started || showFinale || event.altKey || event.metaKey || event.ctrlKey ||
       (event.target instanceof HTMLElement && event.target.closest('input, textarea, video'))) return;
     const destinations = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: total - 1 };
     if (!(event.key in destinations)) return;
@@ -229,9 +231,9 @@ function ReasonsLetter() {
 
   return (
     <main className={`reasons-page ${started ? 'reasons-reading' : 'reasons-intro'}`} style={style} onKeyDown={onKeyDown}>
-      <div className="reasons-shell">
+      <div className="reasons-shell" hidden={showFinale}>
         <section className="reason-layout" aria-roledescription={started ? 'carrossel' : undefined} aria-label={started ? '25 motivos por que eu te amo' : undefined}>
-          {started ? (
+          {!showFinale && (started ? (
             <>
               <figure
                 className="reason-stage"
@@ -267,7 +269,9 @@ function ReasonsLetter() {
                       ? <NarratedWords words={descriptionWords} offset={openingWords.length + titleWords.length} active={activeWord} />
                       : slide.description}
                   </p>
-                  {index === total - 1 && <p className="reason-signoff">Eu te amo, Corazon. <FiHeart aria-hidden="true" /></p>}
+                  {index === total - 1 && (!media.hasNarration || media.playback === 'unavailable') && (
+                    <p className="reason-signoff">Eu te amo, Corazon. <FiHeart aria-hidden="true" /></p>
+                  )}
                 </div>
                 <NarrationControl playback={media.playback} toggleNarration={media.toggleNarration} />
               </div>
@@ -281,7 +285,7 @@ function ReasonsLetter() {
                 <FiHeart aria-hidden="true" /> {media.introAvailable ? 'Ir para a carta' : media.hasNarration ? 'Ouvir a carta' : 'Abrir a carta'}
               </button>
             </div>
-          )}
+          ))}
           <VideoIntro {...media} />
         </section>
         {started && <SlideNavigation index={index} goTo={goTo} />}
@@ -290,6 +294,7 @@ function ReasonsLetter() {
           {started && media.introAvailable && <button type="button" onClick={replay}>Rever abertura</button>}
         </footer>
       </div>
+      {showFinale && <LetterFinale reducedMotion={reducedMotion} onReplay={media.toggleNarration} />}
     </main>
   );
 }

@@ -125,6 +125,82 @@ html:has(.reasons-page)::-webkit-scrollbar-thumb { background: #bf8290; }
 }
 .reason-signoff svg { width: 17px; height: 17px; }
 
+.reason-finale {
+  --reason-ink: #ffe2da;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 50% 45%, #a54356 0%, transparent 58%),
+    radial-gradient(ellipse at 8% 91%, #91364e 0%, transparent 55%),
+    linear-gradient(155deg, #4b1c34, #762941 54%, #3d162c);
+  color: #fff6e9;
+  text-align: center;
+}
+.reason-finale-title {
+  position: relative;
+  margin: 0;
+  font: 500 clamp(2.55rem, 8.5vw, 6rem)/1.03 var(--reason-serif);
+  letter-spacing: -.07em;
+  text-shadow: 0 3px 32px #38132655;
+}
+.reason-finale-title:focus { outline: none; }
+.reason-finale-title em {
+  display: block;
+  margin-top: .03em;
+  padding-right: .07em;
+  color: #ffd7d1;
+  font-family: inherit;
+  font-size: clamp(3.55rem, 17vw, 10rem);
+  font-style: italic;
+  font-weight: 500;
+}
+.reason-finale-hearts { position: absolute; inset: 0; pointer-events: none; }
+.reason-finale-heart {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: min(var(--size), 8vw);
+  aspect-ratio: 1;
+  color: #ff969a;
+  opacity: .4;
+}
+.reason-finale-heart:nth-child(3n + 2) { color: #fbc2aa; opacity: .58; }
+.reason-finale-heart:nth-child(3n) { color: #e9788c; opacity: .35; }
+.reason-finale-heart::before, .reason-finale-heart::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 80%;
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  background: currentColor;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.reason-finale-heart::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+.reason-finale-replay {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffe2da66;
+  border-radius: 50%;
+  background: #45162d55;
+  color: var(--reason-ink);
+}
+.reason-finale-replay svg { width: 17px; height: 17px; }
+.reason-finale-replay:hover { background: #45162daa; }
+
 .reason-primary, .reason-film-play {
   display: inline-flex;
   align-items: center;
